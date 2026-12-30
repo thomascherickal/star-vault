@@ -41,12 +41,13 @@ describe('editor actions', () => {
     const ctx = await start('story/sample-build', { sample: true });
     click('Delete story');
     await settle();
-    expect(ctx.store.data.stories).toHaveLength(2);
-    expect(ctx.store.data.practices).toEqual([]);
+    expect(ctx.store.data.stories).toHaveLength(29);
+    expect(ctx.store.data.practices.filter((p) => p.storyId === 'sample-build')).toEqual([]);
+    expect(ctx.store.data.practices).toHaveLength(36);
     click('Undo');
     await settle();
-    expect(ctx.store.data.stories).toHaveLength(3);
-    expect(ctx.store.data.practices).toHaveLength(4);
+    expect(ctx.store.data.stories).toHaveLength(30);
+    expect(ctx.store.data.practices).toHaveLength(40);
   });
   it('ignores a delete of something never saved', async () => {
     const ctx = await start('story/new');

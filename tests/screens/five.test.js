@@ -11,7 +11,7 @@ const six = (d) => {
 describe('My Five', () => {
   it('shows readiness and unpins', async () => {
     const ctx = await start('five', { sample: true });
-    expect($$('.ready')).toHaveLength(2);
+    expect($$('.ready')).toHaveLength(5);
     expect($('.ready').textContent).toContain('Practised in the last 7 days: yes');
     expect($$('.ready')[1].textContent).toContain('not yet');
     click('Print crib sheet');
@@ -19,7 +19,7 @@ describe('My Five', () => {
     ctx.win.location.hash = '#/five';
     click('Unpin');
     await settle();
-    expect($$('.ready')).toHaveLength(1);
+    expect($$('.ready')).toHaveLength(4);
   });
   it('asks which story to swap out for a sixth', async () => {
     const ctx = await start('five');

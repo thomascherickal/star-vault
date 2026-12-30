@@ -13,7 +13,7 @@ describe('stories screen', () => {
     ctx.rerender();
     click('Try sample data');
     await settle();
-    expect($$('.story')).toHaveLength(3);
+    expect($$('.story')).toHaveLength(30);
     expect($('[data-id="sample"]').textContent).toContain('made up');
     click('Remove sample data');
     await settle();
@@ -26,7 +26,7 @@ describe('stories screen', () => {
     type(labelled('Search every field'), '');
     const pick = (i, value) => type($$('.filters select')[i], value, 'change');
     pick(0, 'mentoring');
-    expect($$('.story')).toHaveLength(1);
+    expect($$('.story')).toHaveLength(2);
     pick(0, '');
     pick(1, 'CI/CD');
     expect($$('.story')).toHaveLength(1);
@@ -35,7 +35,7 @@ describe('stories screen', () => {
       box.checked = true;
       box.dispatchEvent(new Event('change'));
     }
-    expect($$('.story')).toHaveLength(0);
+    expect($$('.story').map((e) => e.querySelector('h2').textContent)).toEqual(['Rewriting the on-call runbook']);
     click('New story');
     expect(ctx.win.location.hash).toBe('#/story/new');
   });

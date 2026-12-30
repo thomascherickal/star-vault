@@ -21,7 +21,7 @@ Choose "Try sample data" to look around, or write your first story. Add the job 
 
 ## Privacy and offline use
 
-Your stories stay in your browser on your device. There is no account, no analytics, no cookies and no AI. After one visit the app works without a connection. Export a backup file from "Your data" whenever you like, and delete everything with one typed confirmation.
+Your stories stay in your browser on your device. There is no account, no analytics and no cookies. An optional AI assistant works only with your own OpenRouter key. After one visit the app works without a connection. Export a backup file from "Your data" whenever you like, and delete everything with one typed confirmation.
 
 ## Install it
 

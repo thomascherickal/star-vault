@@ -18,6 +18,16 @@ const practice = {
   note: 'str', updatedAt: { opt: 'num' }, sample: { opt: 'bool' },
 };
 
+const minutes = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+/** What the assistant is told about the saved stories when screen sharing is on. Titles and times only. */
+function context(data) {
+  const pinned = data.stories.filter((s) => s.pinned).map((s) => s.title || 'Untitled');
+  const titles = new Map(data.stories.map((s) => [s.id, s.title || 'Untitled']));
+  const recent = [...data.practices].sort((a, b) => b.at - a.at).slice(0, 5)
+    .map((p) => `${titles.get(p.storyId) ?? 'a deleted story'} ${minutes(p.seconds)} (${p.rating})`);
+  return `${data.stories.length} stories; pinned to My Five: ${pinned.join('; ') || 'none'}. ${data.practices.length} practice runs; latest: ${recent.join('; ') || 'none'}. Speaking speed ${data.settings.wpm} words a minute.`;
+}
+
 export const app = {
   slug: 'star-vault',
   name: 'STAR Vault',
@@ -28,6 +38,21 @@ export const app = {
   labels: { stories: 'stories', practices: 'practice runs' },
   repair: repairPins,
   sample,
+  ai: {
+    queries: [
+      'Which job requirement should my next story prove?',
+      'How do I turn a vague result into one with a number?',
+      'Is my Action part about what I did, or what the team did?',
+      'Which five stories should I pin for a product manager interview?',
+      'My story runs over two minutes. What should I cut first?',
+      'How do I answer "tell me about a time you failed" with STAR?',
+      'Which of my stories fits a question about conflict with a colleague?',
+      'How often should I rehearse each story before the interview?',
+      'How can I make the Situation shorter without losing the point?',
+      'What follow-up questions might an interviewer ask about this story?',
+    ],
+    context,
+  },
   routes: [
     { path: '', label: 'Stories', render: storiesScreen },
     { path: 'five', label: 'My Five', render: fiveScreen },

@@ -13,6 +13,7 @@ describe('questions', () => {
     expect($('.story a.btn').getAttribute('href')).toBe('#/practice/sample-outage/delivery-2');
     go(ctx, 'questions/leadership-2');
     expect($('main').textContent).toContain('2 shared tags');
+    await ctx.store.update((d) => { d.stories = d.stories.filter((s) => !s.tags.some((t) => ['conflict', 'decision'].includes(t))); });
     go(ctx, 'questions/conflict-1');
     expect($('main').textContent).toContain('You have no story about conflict or decision yet.');
     go(ctx, 'questions/learning-3');
@@ -36,10 +37,10 @@ describe('settings and print', () => {
     click('Print or save as PDF');
     expect(ctx.win.print).toHaveBeenCalled();
     go(ctx, 'print/five');
-    expect($$('.crib section')).toHaveLength(2);
+    expect($$('.crib section')).toHaveLength(5);
     await ctx.store.update((d) => Object.assign(d.stories[0], { title: '', noNumber: true, change: 'calmer', link: 'u' }));
     go(ctx, 'print');
-    expect($$('.sheet')).toHaveLength(3);
+    expect($$('.sheet')).toHaveLength(30);
     expect($('.sheet').textContent).toContain('What changed');
     expect($('.sheet').textContent).toContain('Evidence: u');
     expect($('.sheet h2').textContent).toBe('Untitled story');

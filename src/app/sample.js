@@ -1,7 +1,12 @@
+import { DELIVERY } from './sample-stories-delivery.js';
+import { PEOPLE } from './sample-stories-people.js';
+import { CRAFT } from './sample-stories-craft.js';
+import { RUNS } from './sample-practices.js';
+
 const DAY = 86400000;
 
-const story = (id, title, requirement, tags, pinned, [situation, task, action, result]) =>
-  ({ id: `sample-${id}`, title, requirement, tags, pinned, situation, task, action, result, link: '', noNumber: false, change: '', sample: true });
+const story = (id, title, requirement, tags, pinned, [situation, task, action, result], extra = {}) =>
+  ({ id: `sample-${id}`, title, requirement, tags, pinned, situation, task, action, result, link: '', noNumber: false, change: '', ...extra, sample: true });
 
 export function sample(now) {
   const stories = [
@@ -23,11 +28,15 @@ export function sample(now) {
       'I paired with them each morning for half an hour and let them drive while I asked questions.',
       'They merged their first change and have been much happier since.',
     ]),
+    ...[...DELIVERY, ...PEOPLE, ...CRAFT].map((row) => story(...row)),
   ];
   const stamped = stories.map((s, i) => ({ ...s, createdAt: now - (i + 3) * DAY, updatedAt: now - (i + 3) * DAY }));
   const practices = [[1, 141], [2, 128], [3, 117], [4, 112]].map(([n, seconds]) => ({
     id: `sample-p${n}`, storyId: 'sample-build', at: now - (6 - n) * DAY, seconds,
     rating: seconds > 120 ? 'Shaky' : 'Smooth', note: '', sample: true,
   }));
-  return { stories: stamped, practices };
+  const runs = RUNS.map(([key, days, seconds, rating, note = ''], i) => ({
+    id: `sample-p${i + 5}`, storyId: `sample-${key}`, at: now - days * DAY - (i % 5) * 3600000, seconds, rating, note, sample: true,
+  }));
+  return { stories: stamped, practices: [...practices, ...runs] };
 }

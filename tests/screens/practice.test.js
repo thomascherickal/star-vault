@@ -51,7 +51,7 @@ describe('timed practice', () => {
     type(labelled('Story'), 'sample-mentor', 'change');
     click('Choose from My Five');
     await after(3100);
-    expect($('.script').textContent).toContain('Checkout started failing');
+    expect($('.script').textContent).toContain('Two teams had each built');
     go(ctx, '');
     expect(vi.getTimerCount()).toBeLessThan(2);
   });
