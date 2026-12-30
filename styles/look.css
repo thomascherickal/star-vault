@@ -11,6 +11,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 ::file-selector-button { font: inherit; font-weight: 700; margin-right: 0.7rem; padding: 0.15rem 0.8rem; color: var(--ink); background: var(--surface2); border: 1px solid var(--control); border-radius: 8px; }
 input[type='range'] { accent-color: var(--accent); }
 .card > .btn + .field { margin-top: 1rem; }
+.top .menu-body .links { justify-content: flex-start; }
 fieldset.card > legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; }
 fieldset.card > legend + * { clear: both; }
 .chip { border-radius: 14px; }
