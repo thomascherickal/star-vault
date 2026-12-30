@@ -1,0 +1,16 @@
+[
+  ["src/rules/speaking.js", "Math.ceil((words * 60) / wpm)", "Math.floor((words * 60) / wpm)"],
+  ["src/rules/speaking.js", "COMFORTABLE = 105", "COMFORTABLE = 106"],
+  ["src/rules/speaking.js", "seconds <= LIMIT", "seconds < LIMIT"],
+  ["src/rules/speaking.js", "words - Math.floor((LIMIT * wpm) / 60)", "words - Math.floor((LIMIT * wpm) / 60) - 1"],
+  ["src/rules/number.js", "|seven|eight|nine|ten|", "|seven|eight|nine|one|ten|"],
+  ["src/rules/number.js", ".replace(YEAR, ' ')", ""],
+  ["src/rules/number.js", ".replace(DOTTED, '$1 ')", ""],
+  ["src/rules/number.js", "|half|", "|halved|"],
+  ["src/rules/practice.js", "Math.floor((end - start) / 1000)", "Math.round((end - start) / 100)"],
+  ["src/rules/practice.js", "seconds - 120", "seconds - 105"],
+  ["src/rules/find.js", "b.shared - a.shared ||", ""],
+  ["src/rules/five.js", "MAX_PINS = 5", "MAX_PINS = 6"],
+  ["src/rules/story.js", "now - at <= 7 * DAY", "now - at < 7 * DAY"],
+  ["src/rules/story.js", "['requirement', 'Job requirement']", "['link', 'Job requirement']"]
+]
