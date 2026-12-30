@@ -109,7 +109,8 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='professional'] .grid, [data-theme='professional'] .gaps, [data-theme='professional'] .goals, [data-theme='professional'] .people, [data-theme='professional'] .projects { grid-template-columns: minmax(0, 1fr); }
 [data-theme='professional'] .banners .banner { border: 1px solid var(--line); border-radius: 4px; }
 :where([data-theme='professional']) input, :where([data-theme='professional']) select, :where([data-theme='professional']) textarea { border-radius: 4px; }
-@media (min-width: 64rem) {
+/* With the assistant docked (24rem or so) the page is far narrower than the screen: side menu and four-column rows wait for 80rem. */
+@media (min-width: 80rem) {
   [data-theme='professional'] #app { display: grid; grid-template: auto auto 1fr auto / 15rem minmax(0, 1fr); column-gap: 1.5rem; }
   [data-theme='professional'] .top { grid-column: 1 / -1; }
   [data-theme='professional'] .tabs { grid-area: 2 / 1 / 5 / 2; flex-direction: column; width: 100%; max-width: none; margin: 0; padding: 1.5rem 1rem; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--surface); }
@@ -123,7 +124,7 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='professional'] .grid { gap: 0; }
 [data-theme='professional'] .grid > .card + .card { border-top: 0; }
 [data-theme='professional'] .chip { border-radius: 4px; }
-@media (min-width: 48rem) {
+@media (min-width: 48rem) and (max-width: 999.98px), (min-width: 80rem) {
   [data-theme='professional'] .grid > .story { grid-template-columns: 1.4fr 1fr 1.4fr auto; align-items: center; }
   [data-theme='professional'] .story h2 { margin: 0; }
 }

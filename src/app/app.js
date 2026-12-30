@@ -28,6 +28,17 @@ function context(data) {
   return `${data.stories.length} stories; pinned to My Five: ${pinned.join('; ') || 'none'}. ${data.practices.length} practice runs; latest: ${recent.join('; ') || 'none'}. Speaking speed ${data.settings.wpm} words a minute.`;
 }
 
+const storyTitle = (r, all) => all.stories.find((s) => s.id === r.storyId).title; // every sample run has its story
+/** The Sample Data tab: stories by their first tag (nearly every story proves its own requirement), runs by story. */
+const sampleView = {
+  sections: [
+    { collection: 'stories', title: 'Stories', groupBy: (r) => r.tags[0],
+      item: (r) => ({ title: r.title, lines: [`Situation: ${r.situation}`, `Task: ${r.task}`, `Action: ${r.action}`, `Result: ${r.result}`], tags: [r.requirement, ...r.tags] }) },
+    { collection: 'practices', title: 'Practice runs', groupBy: storyTitle,
+      item: (r) => ({ title: `${minutes(r.seconds)}, ${r.rating}`, lines: [new Date(r.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), r.note] }) },
+  ],
+};
+
 export const app = {
   slug: 'star-vault',
   name: 'STAR Vault',
@@ -38,6 +49,7 @@ export const app = {
   labels: { stories: 'stories', practices: 'practice runs' },
   repair: repairPins,
   sample,
+  sampleView,
   explain: {
     what: 'STAR Vault keeps your interview stories in one place and helps you say them well. Each story follows STAR: the Situation, your Task, the Action you took and the Result, ideally with a number. You pin your best five, match them to the questions that worry you, and rehearse each one aloud against a two-minute clock.',
     steps: [

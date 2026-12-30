@@ -1,10 +1,11 @@
 .editor { display: grid; gap: 1rem; align-items: start; }
 .side { order: -1; position: sticky; top: 0.5rem; z-index: 5; margin: 0; }
-@media (min-width: 56rem) {
+/* The docked assistant takes about 24rem from 1000px up, so the two-column editor waits for 90rem there. */
+@media (min-width: 56rem) and (max-width: 999.98px), (min-width: 90rem) {
   .editor { grid-template-columns: minmax(0, 1fr) 18rem; }
   .side { order: 0; top: 1rem; }
 }
-@media (max-width: 55.99rem) {
+@media (max-width: 55.99rem), (min-width: 1000px) and (max-width: 89.99rem) {
   .side { padding: 0.6rem 1rem; }
   .side .hint, .side p:last-child { display: none; }
   .side .time { margin: 0; }
