@@ -2,24 +2,11 @@ import { h, fill, field, select, button } from '../core/dom.js';
 import { search } from '../rules/find.js';
 import { TAGS } from '../rules/questions.js';
 import { storyCard } from './story-card.js';
-
-export function loadSample(ctx) {
-  return ctx.store.update((d) => {
-    const extra = ctx.app.sample(ctx.now());
-    for (const [name, records] of Object.entries(extra)) d[name].push(...records);
-    ctx.app.repair(d);
-  }).then(ctx.rerender);
-}
-
-const emptyState = (ctx) =>
-  h('section', { class: 'card empty' },
-    h('h2', null, 'Your vault is empty'),
-    h('p', null, 'Write one story about something you did. Ten minutes is enough, and it can start rough.'),
-    h('div', { class: 'row' }, button('Write my first story', () => ctx.go('story/new'), 'primary'), button('Try sample data', () => loadSample(ctx))));
+import { emptyState } from '../ui/empty.js';
 
 export function storiesScreen(ctx) {
   const { stories, practices } = ctx.store.data;
-  if (!stories.length) return [h('h1', null, 'Your stories'), emptyState(ctx)];
+  if (!stories.length) return [h('h1', null, 'Your stories'), emptyState(ctx, 'Your vault is empty', 'Write one story about something you did. Ten minutes is enough, and it can start rough.', 'Write my first story', () => ctx.go('story/new'))];
   const filters = { q: '', tag: '', requirement: '', draft: false, stale: false };
   const list = h('div', { class: 'grid' });
   const count = h('p', { class: 'lead', 'aria-live': 'polite' });

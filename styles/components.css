@@ -37,6 +37,10 @@ table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; }
 .empty { text-align: center; padding: 2rem 1rem; }
 .empty .row { justify-content: center; }
+dialog { background: var(--raised); color: var(--ink); border: 1px solid var(--accent); border-radius: 16px; max-width: min(28rem, 92vw); }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.choices .btn { width: 100%; }
+.pre { white-space: pre-wrap; }
 @media print {
   .top, .tabs, .foot, .banners, .toasts, .no-print, .skip { display: none !important; }
   :root { --bg: #fff; --surface: #fff; --raised: #fff; --ink: #000; --muted: #222; --accent: #000; --accent2: #000; --line: #999; }

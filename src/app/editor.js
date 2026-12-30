@@ -3,7 +3,7 @@ import { newId, copyText } from '../core/files.js';
 import { plainText } from '../rules/story.js';
 import { HINTS, textInput, tagPicker } from './editor-fields.js';
 import { meter, numberCheck } from './meter.js';
-import { autosaver } from './autosave.js';
+import { autosaver } from '../ui/autosave.js';
 import { togglePin } from './pin.js';
 import { removeStory } from './remove.js';
 import { history } from './history.js';

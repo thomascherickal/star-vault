@@ -9,9 +9,9 @@ const sample = async (page) => {
   await expect(page.getByRole('button', { name: 'Remove sample data' })).toBeVisible();
 };
 
-test('loads once, goes offline, reloads and still works', async ({ page, context }) => {
+test('loads once, goes offline, reloads and still works', async ({ page, context }, info) => {
   const outside = [];
-  page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173/') && !r.url().startsWith('data:')) outside.push(r.url()); });
+  page.on('request', (r) => { if (!r.url().startsWith(new URL('/', info.project.use.baseURL).href) && !r.url().startsWith('data:')) outside.push(r.url()); });
   await sample(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);

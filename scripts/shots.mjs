@@ -2,10 +2,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { chromium } from '@playwright/test';
-import { serve } from './serve.mjs';
+import { serve, PORT } from './serve.mjs';
 
-const url = `http://localhost:4188/${basename(process.cwd())}/`;
-const server = serve(4188);
+const url = `http://localhost:${PORT + 1000}/${basename(process.cwd())}/`;
+const server = serve(PORT + 1000);
 const browser = await chromium.launch({ channel: 'chrome' });
 await mkdir('docs/screenshots', { recursive: true });
 try {

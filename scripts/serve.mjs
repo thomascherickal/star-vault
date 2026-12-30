@@ -5,6 +5,7 @@ import { basename, extname, join, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const slug = basename(process.cwd());
+export const PORT = JSON.parse(await readFile('package.json', 'utf8')).config.port;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.md': 'text/markdown' };
 export const serve = (port) => createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://x').pathname);
@@ -20,6 +21,6 @@ export const serve = (port) => createServer(async (request, response) => {
 }).listen(port, '127.0.0.1');
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.PORT || 4173);
+  const port = PORT;
   serve(port).on('listening', () => console.log(`http://localhost:${port}/${slug}/`));
 }

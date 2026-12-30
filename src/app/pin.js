@@ -1,6 +1,6 @@
 import { h, button } from '../core/dom.js';
 import { pinCheck } from '../rules/five.js';
-import { choose } from './dialog.js';
+import { choose } from '../ui/dialog.js';
 
 function setPins(ctx, on, off) {
   return ctx.store.update((d) => {

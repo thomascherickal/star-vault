@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const slug = JSON.parse(readFileSync('package.json', 'utf8')).name;
+const { name: slug, config } = JSON.parse(readFileSync('package.json', 'utf8'));
+const url = `http://localhost:${config.port}/${slug}/`;
 const chrome = { channel: 'chrome', browserName: 'chromium' };
 
 export default defineConfig({
@@ -9,8 +10,8 @@ export default defineConfig({
   timeout: 60000,
   workers: 4,
   reporter: 'list',
-  use: { baseURL: `http://localhost:4173/${slug}/`, trace: 'off' },
-  webServer: { command: 'node scripts/serve.mjs', url: `http://localhost:4173/${slug}/`, reuseExistingServer: false },
+  use: { baseURL: url, trace: 'off' },
+  webServer: { command: 'node scripts/serve.mjs', url: url, reuseExistingServer: false },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], ...chrome } },
     { name: 'phone', use: { ...devices['Pixel 7'], ...chrome } },

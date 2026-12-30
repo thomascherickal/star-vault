@@ -61,7 +61,7 @@ describe('My Five', () => {
   it('uses the native modal where there is one', async () => {
     HTMLDialogElement.prototype.showModal = vi.fn();
     HTMLDialogElement.prototype.close = vi.fn();
-    const { choose } = await import('../../src/app/dialog.js');
+    const { choose } = await import('../../src/ui/dialog.js');
     choose('t', document.createElement('p'), (close) => [close.name]);
     click('Cancel');
     expect(HTMLDialogElement.prototype.close).toHaveBeenCalled();

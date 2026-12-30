@@ -35,9 +35,6 @@ fieldset.tags { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 
 .ok-bar { fill: var(--accent); }
 .over-bar { fill: var(--bad); }
 .limit { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 3; }
-dialog { background: var(--raised); color: var(--ink); border: 1px solid var(--accent); border-radius: 16px; max-width: min(28rem, 92vw); }
-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
-.choices .btn { width: 100%; }
 @media print {
   .crib { font-size: 10.5pt; line-height: 1.35; }
   .crib h2 { font-size: 12pt; margin-top: 0.6em; }

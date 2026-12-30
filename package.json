@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "config": { "port": 4101 },
   "license": "MIT",
   "engines": {
     "node": ">=20"
