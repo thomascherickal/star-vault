@@ -49,7 +49,7 @@ describe('settings and print', () => {
     const booted = vi.fn();
     vi.doMock('../../src/boot.js', () => ({ boot: booted }));
     await import('../../src/main.js');
-    expect(booted).toHaveBeenCalledWith(expect.objectContaining({ slug: 'star-vault' }));
+    expect(booted).toHaveBeenCalledWith(expect.objectContaining({ slug: 'star-vault' }), { landing: 'explain' });
     vi.doUnmock('../../src/boot.js');
   });
 });

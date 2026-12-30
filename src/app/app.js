@@ -38,6 +38,17 @@ export const app = {
   labels: { stories: 'stories', practices: 'practice runs' },
   repair: repairPins,
   sample,
+  explain: {
+    what: 'STAR Vault keeps your interview stories in one place and helps you say them well. Each story follows STAR: the Situation, your Task, the Action you took and the Result, ideally with a number. You pin your best five, match them to the questions that worry you, and rehearse each one aloud against a two-minute clock.',
+    steps: [
+      'Open Stories and press New story. Write the situation, task, action and result in your own words.',
+      'Add the job requirement the story proves and a few tags, so you can find it when a question comes up.',
+      'Pin your strongest five in My Five, covering different requirements.',
+      'Open Questions, pick one that worries you and choose the story that answers it.',
+      'Open Practise, press Start and say the story aloud. Aim for under two minutes, then rate how it went.',
+    ],
+    preview: '',
+  },
   ai: {
     queries: [
       'Which job requirement should my next story prove?',

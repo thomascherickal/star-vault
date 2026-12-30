@@ -11,7 +11,7 @@ async function tabTo(page, locator) {
 
 test('write, pin, find and rehearse a story using only the keyboard', async ({ page }) => {
   await page.clock.install({ time: new Date(2027, 0, 15, 9, 0, 0) });
-  await page.goto('./');
+  await page.goto('./#/');
   await tabTo(page, page.getByRole('button', { name: 'Write my first story' }));
   await page.keyboard.press('Enter');
   const fields = [['Title', 'Faster builds'], ['Situation', 'Builds were slow.'], ['Task', 'Fix them.'], ['Action', 'I cached and split the tests.'], ['Result', 'I cut build time from 40 minutes to 9'], ['Job requirement it proves', 'CI']];
